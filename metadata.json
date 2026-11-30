@@ -1,0 +1,8 @@
+{
+  "name": "Slumparen-v2",
+  "description": "Resmålsslumparen för husbil, husvagn och campervan i Sverige med ställplatser, körtider och Campsite Swe-integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
