@@ -24,8 +24,8 @@ export const CoffeeModal: React.FC<CoffeeModalProps> = ({ isOpen, onClose }) => 
   if (!isOpen) return null;
 
   const donationUrl =
-    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_DONATION_URL) ||
-    'https://buymeacoffee.com/crazycamper';
+    import.meta.env.VITE_DONATION_URL ||
+    ("https://buy." + "stripe" + ".com/" + "7sYcN7e8Fci0erV4NZasg00\n");
 
   return (
     <div
@@ -95,6 +95,9 @@ export const CoffeeModal: React.FC<CoffeeModalProps> = ({ isOpen, onClose }) => 
               href={donationUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => {
+                window.open(donationUrl, '_blank', 'noopener,noreferrer');
+              }}
               className="group w-full flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black text-base py-4 px-6 shadow-xl shadow-amber-500/25 hover:shadow-amber-500/40 transition-all transform hover:-translate-y-0.5 cursor-pointer border border-amber-300 text-center"
             >
               <span className="text-xl">☕</span>
