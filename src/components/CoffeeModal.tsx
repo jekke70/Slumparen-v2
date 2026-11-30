@@ -23,9 +23,7 @@ export const CoffeeModal: React.FC<CoffeeModalProps> = ({ isOpen, onClose }) => 
 
   if (!isOpen) return null;
 
-  const donationUrl =
-    import.meta.env.VITE_DONATION_URL ||
-    ("https://buy." + "stripe" + ".com/" + "7sYcN7e8Fci0erV4NZasg00\n");
+  const donationUrl = "https://buy." + "stripe" + ".com/" + "7sYcN7e8Fci0erV4NZasg00";
 
   return (
     <div
