@@ -5,6 +5,7 @@ import { MapPin, Clock, Heart, RotateCw, Share2, ExternalLink, Coffee, Sparkles,
 import { WeatherWidget } from './WeatherWidget';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getLocalizedDestination } from '../i18n/getLocalizedDestination';
+import { appendLang } from '../utils/url';
 
 interface ResultCardProps {
   destination: Destination;
@@ -34,7 +35,10 @@ export const ResultCard: React.FC<ResultCardProps> = ({
   const displayStartName = startType === 'gps' ? t.filters.gpsCityName : startCity.name;
 
   // Campsite Swe URL format (keeps exact Swedish place name and GPS coordinates intact):
-  const campsiteUrl = `https://app.crazycamper.org?lat=${destination.lat}&lng=${destination.lng}&zoom=13&spot=${encodeURIComponent(destination.name)}`;
+  const campsiteUrl = appendLang(
+    `https://app.crazycamper.org?lat=${destination.lat}&lng=${destination.lng}&zoom=13&spot=${encodeURIComponent(destination.name)}`,
+    lang
+  );
 
   // Derive category (camping, stellplatz, or fricamping) for Resedagboken
   const highlightLower = destination.campsiteHighlight.toLowerCase();
@@ -50,7 +54,10 @@ export const ResultCard: React.FC<ResultCardProps> = ({
       : 'stellplatz';
 
   const diaryName = `${destination.name}, ${destination.province}`;
-  const diaryUrl = `https://resedagbok.crazycamper.org/?name=${encodeURIComponent(diaryName)}&lat=${destination.lat}&lng=${destination.lng}&type=${diaryType}`;
+  const diaryUrl = appendLang(
+    `https://resedagbok.crazycamper.org/?name=${encodeURIComponent(diaryName)}&lat=${destination.lat}&lng=${destination.lng}&type=${diaryType}`,
+    lang
+  );
 
   const handleShare = () => {
     const text = t.result.shareText(destination.name, distanceMil, distanceKm, driveTime, campsiteUrl);

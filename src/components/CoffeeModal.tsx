@@ -7,8 +7,20 @@ interface CoffeeModalProps {
   onClose: () => void;
 }
 
+import { Language } from '../types';
+
+const FREE_LABELS: Record<Language, string> = {
+  sv: '100 % Gratis',
+  en: '100% Free',
+  de: '100 % Kostenlos',
+  nl: '100% Gratis',
+  fr: '100 % Gratuit',
+  it: '100% Gratis',
+  es: '100 % Gratis',
+};
+
 export const CoffeeModal: React.FC<CoffeeModalProps> = ({ isOpen, onClose }) => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -76,7 +88,7 @@ export const CoffeeModal: React.FC<CoffeeModalProps> = ({ isOpen, onClose }) => 
 
             <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 text-xs font-bold text-slate-500">
               <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200/70 px-2.5 py-1 rounded-lg">
-                ✓ 100 % Gratis
+                ✓ {FREE_LABELS[lang] || '100 % Gratis'}
               </span>
               <span className="inline-flex items-center gap-1 bg-sky-50 text-sky-700 border border-sky-200/70 px-2.5 py-1 rounded-lg">
                 ✓ Reklamfri

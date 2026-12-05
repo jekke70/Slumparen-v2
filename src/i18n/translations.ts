@@ -147,7 +147,8 @@ export interface TranslationBundle {
       | 'lastvikt'
       | 'resedagbok'
       | 'batteri'
-      | 'koket',
+      | 'koket'
+      | 'hund',
       UniverseAppCopy
     >;
   };
@@ -308,10 +309,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       close: 'Stäng',
       apps: {
         'campsite-swe': {
-          title: 'Campsite Swe (Huvudappen)',
+          title: 'Campsite Swe / Campsite Europe',
           description:
             'Hitta tusentals svenska ställplatser, campingar, tömningsstationer och guldkorn på kartan.',
-          badge: 'Gratis / Karta',
+          badge: 'Gratis + Tillval',
         },
         campingcheck: {
           title: 'CampingCheck (Avfärds- & Ankomstkontroller & Slalom)',
@@ -329,42 +330,48 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           title: 'Stora Camping- & Husbilsquizet',
           description:
             '550+ frågor på 7 språk, lagspel & månadstävling där vinnaren får en personligt lasergraverad touchpenna!',
-          badge: 'Gratis + Månadstävling',
+          badge: 'Gratis + Tillval',
         },
         campingchefen: {
           title: 'Crazy Camper: Campingchefen',
           description:
             'Ta över och rusta upp svenska campingplatser från Dals Långed till Piteå i ett mysigt tycoon-spel.',
-          badge: 'Gratis att prova',
+          badge: 'Gratis + Tillval',
         },
         packnsurvive: {
           title: 'Packa & Överlev',
           description:
             'Pussla ihop packningen i husbilen och klara oväntade väder- och vägäventyr runt om i Sverige.',
-          badge: 'Gratis att prova',
+          badge: 'Gratis + Tillval',
         },
         lastvikt: {
           title: 'Lastvikts- & Totalviktskollen',
           description:
             'Räkna ut exakt lastvikt i husbil, plåtis och husvagn så att du slipper överlast och böter på resan.',
-          badge: '100 % Gratis verktyg',
+          badge: '100 % Gratis',
         },
         resedagbok: {
           title: 'Resedagboken & Karta',
           description:
             'Logga dina övernattningar, rita ut din rutt på kartan, spara minnen och håll koll på alla dina besökta pärlor.',
-          badge: '100 % Gratis',
+          badge: 'Gratis + Tillval',
         },
         batteri: {
           title: 'Fricamping- & Batterikalkylatorn',
           description:
             'Räkna ut hur länge bodelsbatteriet och solcellerna räcker vid fricamping utifrån din elförbrukning.',
-          badge: '100 % Gratis verktyg',
+          badge: '100 % Gratis',
         },
         koket: {
           title: 'Campingköket',
           description:
             'Enkla, goda recept för Omnia-ugn, gasolkök och grill – med smart portionsräknare och inköpslista för resan.',
+          badge: 'Gratis + Tillval',
+        },
+        hund: {
+          title: 'Hund på Camping-guiden',
+          description:
+            'Allt om att campa med hund i Sverige och Europa – hundvänliga ställplatser, badplatser, packlista och viktiga råd.',
           badge: '100 % Gratis',
         },
       },
@@ -559,10 +566,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       close: 'Close',
       apps: {
         'campsite-swe': {
-          title: 'Campsite Swe (Main App)',
+          title: 'Campsite Swe / Campsite Europe',
           description:
             'Discover thousands of Swedish camper stops, campsites, dump stations, and hidden gems on the map.',
-          badge: 'Free / Map',
+          badge: 'Free + Add-ons',
         },
         campingcheck: {
           title: 'CampingCheck (Departure & Arrival Checks & Slalom)',
@@ -580,42 +587,48 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           title: 'The Big Camping & Motorhome Quiz',
           description:
             '550+ questions in 7 languages, team play & a monthly contest where the winner gets a custom laser-engraved stylus pen!',
-          badge: 'Free + Monthly Contest',
+          badge: 'Free + Add-ons',
         },
         campingchefen: {
           title: 'Crazy Camper: Camp Boss',
           description:
             'Take over and renovate Swedish campsites from Dals Långed to Piteå in a cozy tycoon game.',
-          badge: 'Free to try',
+          badge: 'Free + Add-ons',
         },
         packnsurvive: {
           title: 'Pack & Survive',
           description:
             'Fit all your gear into the motorhome and handle unexpected weather and road adventures across Sweden.',
-          badge: 'Free to try',
+          badge: 'Free + Add-ons',
         },
         lastvikt: {
           title: 'Payload & Total Weight Checker',
           description:
             'Calculate exact payload for your motorhome, campervan, or caravan to avoid overloading and fines.',
-          badge: '100% Free Tool',
+          badge: '100% Free',
         },
         resedagbok: {
           title: 'Travel Diary & Map',
           description:
             'Log your overnight stays, trace your route on the map, save memories, and track all your favorite stops.',
-          badge: '100% Free',
+          badge: 'Free + Add-ons',
         },
         batteri: {
           title: 'Wild Camping & Battery Calculator',
           description:
             'Calculate how long your leisure battery and solar panels will last off-grid based on your power usage.',
-          badge: '100% Free Tool',
+          badge: '100% Free',
         },
         koket: {
           title: 'The Camp Kitchen',
           description:
             'Easy, tasty recipes for Omnia ovens, gas stoves, and grills – with portion scaling and a trip shopping list.',
+          badge: 'Free + Add-ons',
+        },
+        hund: {
+          title: 'Camping with Dogs Guide',
+          description:
+            'Everything about camping with dogs in Sweden & Europe – dog-friendly campsites, swimming spots, packing lists, and essential tips.',
           badge: '100% Free',
         },
       },
@@ -810,64 +823,70 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       close: 'Schließen',
       apps: {
         'campsite-swe': {
-          title: 'Campsite Swe (Haupt-App)',
+          title: 'Campsite Swe / Campsite Europe',
           description:
             'Finde tausende schwedische Stellplätze, Campingplätze, Entsorgungsstationen und Geheimtipps auf der Karte.',
-          badge: 'Gratis / Karte',
+          badge: 'Kostenlos + Extras',
         },
         campingcheck: {
           title: 'CampingCheck (Abfahrts- & Ankunftschecks & Slalom)',
           description:
             'Smarte Abfahrts- & Ankunftskontrollen für Camping-/Stellplätze im Sommer & Winter sowie das Minispiel Camping-Slalom in 6 Sprachen.',
-          badge: '100 % Gratis',
+          badge: '100 % Kostenlos',
         },
         slumpa: {
           title: 'Wohin am Wochenende? (Reiseziel-Glücksrad)',
           description:
             'Dreh dir das perfekte schwedische Wochenendziel anhand von Standort, Fahrzeit und Live-Wetter.',
-          badge: '100 % Gratis',
+          badge: '100 % Kostenlos',
         },
         quiz: {
           title: 'Das große Camping- & Wohnmobil-Quiz',
           description:
             '550+ Fragen in 7 Sprachen, Teamspiel & Monatsgewinnspiel mit einem persönlich lasergravierten Touchpen als Preis!',
-          badge: 'Gratis + Monatsgewinnspiel',
+          badge: 'Kostenlos + Extras',
         },
         campingchefen: {
           title: 'Crazy Camper: Campingchef',
           description:
             'Übernimm und modernisiere schwedische Campingplätze von Dals Långed bis Piteå in einem gemütlichen Tycoon-Spiel.',
-          badge: 'Gratis testen',
+          badge: 'Kostenlos + Extras',
         },
         packnsurvive: {
           title: 'Packen & Überleben',
           description:
             'Puzzle das Gepäck ins Wohnmobil und meistere unerwartete Wetter- und Straßenabenteuer in ganz Schweden.',
-          badge: 'Gratis testen',
+          badge: 'Kostenlos + Extras',
         },
         lastvikt: {
           title: 'Zuladungs- & Gesamtgewichts-Check',
           description:
             'Berechne die exakte Zuladung für Wohnmobil, Kastenwagen und Wohnwagen – ohne Überladung und Bußgelder.',
-          badge: '100 % Gratis-Tool',
+          badge: '100 % Kostenlos',
         },
         resedagbok: {
           title: 'Reisetagebuch & Karte',
           description:
             'Dokumentiere Übernachtungen, zeichne deine Route auf der Karte nach und bewahre alle Camping-Erinnerungen.',
-          badge: '100 % Gratis',
+          badge: 'Kostenlos + Extras',
         },
         batteri: {
           title: 'Autark- & Batterierechner',
           description:
             'Berechne anhand deines Stromverbrauchs, wie lange Aufbaubatterie und Solaranlage beim Freistehen reichen.',
-          badge: '100 % Gratis-Tool',
+          badge: '100 % Kostenlos',
         },
         koket: {
           title: 'Die Campingküche',
           description:
             'Einfache, leckere Rezepte für Omnia-Backofen, Gaskocher und Grill – mit Portionsrechner und Einkaufsliste.',
-          badge: '100 % Gratis',
+          badge: 'Kostenlos + Extras',
+        },
+        hund: {
+          title: 'Camping mit Hund – Der Ratgeber',
+          description:
+            'Alles rund ums Camping mit Hund in Schweden & Europa – hundefreundliche Stellplätze, Hundestrände, Packliste und wichtige Tipps.',
+          badge: '100 % Kostenlos',
         },
       },
     },
@@ -1061,10 +1080,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       close: 'Sluiten',
       apps: {
         'campsite-swe': {
-          title: 'Campsite Swe (Hoofdapp)',
+          title: 'Campsite Swe / Campsite Europe',
           description:
             'Vind duizenden Zweedse camperplaatsen, campings, loosplekken en verborgen parels op de kaart.',
-          badge: 'Gratis / Kaart',
+          badge: 'Gratis + Extra’s',
         },
         campingcheck: {
           title: 'CampingCheck (Vertrek- & Aankomstchecks & Slalom)',
@@ -1082,42 +1101,48 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           title: 'De Grote Camping- & Camperquiz',
           description:
             '550+ vragen in 7 talen, teamspel & maandwedstrijd waarbij de winnaar een persoonlijk lasergegraveerde touchpen wint!',
-          badge: 'Gratis + Maandwedstrijd',
+          badge: 'Gratis + Extra’s',
         },
         campingchefen: {
           title: 'Crazy Camper: Campingbaas',
           description:
             'Neem Zweedse campings van Dals Långed tot Piteå over en knap ze op in een gezellig tycoon-spel.',
-          badge: 'Gratis proberen',
+          badge: 'Gratis + Extra’s',
         },
         packnsurvive: {
           title: 'Inpakken & Overleven',
           description:
             'Puzzel de bagage in de camper en doorsta onverwachte weer- en wegavonturen in heel Zweden.',
-          badge: 'Gratis proberen',
+          badge: 'Gratis + Extra’s',
         },
         lastvikt: {
           title: 'Laadvermogen- & Totaalgewichtcheck',
           description:
             'Bereken exact het laadvermogen van je camper, buscamper of caravan om overbelading en boetes te voorkomen.',
-          badge: '100% Gratis tool',
+          badge: '100% Gratis',
         },
         resedagbok: {
           title: 'Reisdagboek & Kaart',
           description:
             'Log je overnachtingen, teken je route op de kaart, bewaar herinneringen en houd al je bezochte parels bij.',
-          badge: '100% Gratis',
+          badge: 'Gratis + Extra’s',
         },
         batteri: {
           title: 'Vrijkampeer- & Accucalculator',
           description:
             'Bereken hoe lang je huishoudaccu en zonnepanelen meegaan tijdens het vrijkamperen op basis van je stroomverbruik.',
-          badge: '100% Gratis tool',
+          badge: '100% Gratis',
         },
         koket: {
           title: 'De Campingkeuken',
           description:
             'Simpele, lekkere recepten voor Omnia-oven, gasstel en BBQ – met portiecalculator en boodschappenlijst.',
+          badge: 'Gratis + Extra’s',
+        },
+        hund: {
+          title: 'Kamperen met de Hond – Gids',
+          description:
+            'Alles over kamperen met honden in Zweden en Europa – hondvriendelijke camperplaatsen, zwemplekken, paklijst en handige tips.',
           badge: '100% Gratis',
         },
       },
@@ -1312,10 +1337,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       close: 'Fermer',
       apps: {
         'campsite-swe': {
-          title: 'Campsite Swe (Appli principale)',
+          title: 'Campsite Swe / Campsite Europe',
           description:
             'Trouvez des milliers d’aires de camping-car, campings, bornes de vidange et pépites suédoises sur la carte.',
-          badge: 'Gratuit / Carte',
+          badge: 'Gratuit + Options',
         },
         campingcheck: {
           title: 'CampingCheck (Contrôles départ/arrivée & Slalom)',
@@ -1333,42 +1358,48 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           title: 'Le Grand Quiz Camping & Camping-car',
           description:
             '550+ questions en 7 langues, mode équipe & concours mensuel avec un stylet gravé au laser à gagner !',
-          badge: 'Gratuit + Concours mensuel',
+          badge: 'Gratuit + Options',
         },
         campingchefen: {
           title: 'Crazy Camper : Chef de Camping',
           description:
             'Reprenez et rénovez des campings suédois de Dals Långed à Piteå dans un jeu de gestion chaleureux.',
-          badge: 'Essai gratuit',
+          badge: 'Gratuit + Options',
         },
         packnsurvive: {
           title: 'Pack & Survie',
           description:
             'Rangez tout votre équipement dans le camping-car et surmontez les imprévus météo et routiers en Suède.',
-          badge: 'Essai gratuit',
+          badge: 'Gratuit + Options',
         },
         lastvikt: {
           title: 'Calculateur de Charge Utile & PTAC',
           description:
             'Calculez précisément la charge utile de votre camping-car, fourgon ou caravane pour éviter toute surcharge.',
-          badge: 'Outil 100 % Gratuit',
+          badge: '100 % Gratuit',
         },
         resedagbok: {
           title: 'Carnet de voyage & Carte',
           description:
             'Enregistrez vos nuitées, tracez votre itinéraire sur la carte, gardez vos souvenirs et suivez vos étapes.',
-          badge: '100 % Gratuit',
+          badge: 'Gratuit + Options',
         },
         batteri: {
           title: 'Calculateur Bivouac & Batterie',
           description:
             'Estimez l’autonomie de votre batterie cellule et de vos panneaux solaires en bivouac selon votre consommation.',
-          badge: 'Outil 100 % Gratuit',
+          badge: '100 % Gratuit',
         },
         koket: {
           title: 'La Cuisine Camping',
           description:
             'Recettes simples et gourmandes pour four Omnia, réchaud gaz et barbecue – avec calculateur de portions et liste de courses.',
+          badge: 'Gratuit + Options',
+        },
+        hund: {
+          title: 'Guide Camping avec Chien',
+          description:
+            'Tout pour camper avec son chien en Suède et en Europe – aires adaptées, plages autorisées, check-list et conseils vétérinaires.',
           badge: '100 % Gratuit',
         },
       },
@@ -1563,10 +1594,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       close: 'Chiudi',
       apps: {
         'campsite-swe': {
-          title: 'Campsite Swe (App principale)',
+          title: 'Campsite Swe / Campsite Europe',
           description:
             'Trova migliaia di aree sosta, campeggi, punti camper service e gemme nascoste in Svezia sulla mappa.',
-          badge: 'Gratis / Mappa',
+          badge: 'Gratis + Extra',
         },
         campingcheck: {
           title: 'CampingCheck (Controlli partenza/arrivo & Slalom)',
@@ -1584,42 +1615,48 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           title: 'Il Grande Quiz Campeggio & Camper',
           description:
             'Oltre 550 domande in 7 lingue, gioco a squadre e sfida mensile con una penna touch incisa al laser in palio!',
-          badge: 'Gratis + Sfida mensile',
+          badge: 'Gratis + Extra',
         },
         campingchefen: {
           title: 'Crazy Camper: Direttore di Campeggio',
           description:
             'Rileva e rinnova campeggi svedesi da Dals Långed a Piteå in un rilassante gioco gestionale.',
-          badge: 'Prova gratis',
+          badge: 'Gratis + Extra',
         },
         packnsurvive: {
           title: 'Carica e Sopravvivi',
           description:
             'Sistema i bagagli nel camper come un puzzle e affronta imprevisti meteo e stradali in tutta la Svezia.',
-          badge: 'Prova gratis',
+          badge: 'Gratis + Extra',
         },
         lastvikt: {
           title: 'Calcolatore Carico Utile e Peso Totale',
           description:
             'Calcola con precisione il carico utile di camper, van e roulotte per evitare sovrappeso e multe.',
-          badge: 'Strumento 100% Gratis',
+          badge: '100% Gratis',
         },
         resedagbok: {
           title: 'Diario di Viaggio & Mappa',
           description:
             'Registra i tuoi pernottamenti, traccia il percorso sulla mappa, salva i ricordi e tieni traccia di ogni tappa.',
-          badge: '100% Gratis',
+          badge: 'Gratis + Extra',
         },
         batteri: {
           title: 'Calcolatore Sosta Libera & Batteria',
           description:
             'Calcola l’autonomia della batteria servizi e dei pannelli solari in sosta libera in base ai tuoi consumi.',
-          badge: 'Strumento 100% Gratis',
+          badge: '100% Gratis',
         },
         koket: {
           title: 'La Cucina da Campeggio',
           description:
             'Ricette semplici e gustose per forno Omnia, fornello a gas e griglia – con dosatore porzioni e lista della spesa.',
+          badge: 'Gratis + Extra',
+        },
+        hund: {
+          title: 'Guida al Campeggio con il Cane',
+          description:
+            'Tutto sul campeggio con il cane in Svezia e in Europa – aree camper dog-friendly, spiagge per cani, lista bagagli e consigli utili.',
           badge: '100% Gratis',
         },
       },
@@ -1814,10 +1851,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       close: 'Cerrar',
       apps: {
         'campsite-swe': {
-          title: 'Campsite Swe (App principal)',
+          title: 'Campsite Swe / Campsite Europe',
           description:
             'Encuentra miles de áreas de autocaravanas, campings, puntos de vaciado y joyas suecas en el mapa.',
-          badge: 'Gratis / Mapa',
+          badge: 'Gratis + Extras',
         },
         campingcheck: {
           title: 'CampingCheck (Controles de salida/llegada y Slalom)',
@@ -1835,42 +1872,48 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           title: 'El Gran Quiz de Camping y Autocaravanas',
           description:
             'Más de 550 preguntas en 7 idiomas, juego en equipo y concurso mensual con un bolígrafo táctil grabado con láser.',
-          badge: 'Gratis + Concurso mensual',
+          badge: 'Gratis + Extras',
         },
         campingchefen: {
           title: 'Crazy Camper: Jefe de Camping',
           description:
             'Toma las riendas y renueva campings suecos desde Dals Långed hasta Piteå en un acogedor juego de gestión.',
-          badge: 'Gratis para probar',
+          badge: 'Gratis + Extras',
         },
         packnsurvive: {
           title: 'Empaca y Sobrevive',
           description:
             'Encaja todo el equipaje en la autocaravana y supera imprevistos climáticos y de carretera por toda Suecia.',
-          badge: 'Gratis para probar',
+          badge: 'Gratis + Extras',
         },
         lastvikt: {
           title: 'Calculadora de Carga Útil y Peso Total',
           description:
             'Calcula el peso exacto de carga en autocaravana, camper y caravana para evitar sobrecarga y multas.',
-          badge: 'Herramienta 100 % Gratis',
+          badge: '100 % Gratis',
         },
         resedagbok: {
           title: 'Diario de Viaje y Mapa',
           description:
             'Registra tus pernoctas, dibuja tu ruta en el mapa, guarda recuerdos y controla todos tus lugares visitados.',
-          badge: '100 % Gratis',
+          badge: 'Gratis + Extras',
         },
         batteri: {
           title: 'Calculadora de Acampada Libre y Batería',
           description:
             'Calcula cuánto durarán la batería auxiliar y las placas solares en acampada libre según tu consumo.',
-          badge: 'Herramienta 100 % Gratis',
+          badge: '100 % Gratis',
         },
         koket: {
           title: 'La Cocina Camper',
           description:
             'Recetas fáciles y ricas para horno Omnia, hornillo de gas y parrilla – con calculadora de raciones y lista de compra.',
+          badge: 'Gratis + Extras',
+        },
+        hund: {
+          title: 'Guía de Camping con Perro',
+          description:
+            'Todo sobre acampar con perro en Suecia y Europa – áreas de autocaravanas pet-friendly, playas para perros, lista de equipaje y consejos.',
           badge: '100 % Gratis',
         },
       },

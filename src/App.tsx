@@ -18,9 +18,10 @@ import { UniverseModal } from './components/UniverseModal';
 import { CoffeeModal } from './components/CoffeeModal';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { Tent } from 'lucide-react';
+import { appendLang } from './utils/url';
 
 function CrazyCamperApp() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   const [filterState, setFilterState] = useState<FilterState>({
     startType: 'city',
@@ -176,7 +177,12 @@ function CrazyCamperApp() {
         </p>
         <p>
           {t.footer.integratedBefore}{' '}
-          <a href="https://app.crazycamper.org" target="_blank" rel="noopener noreferrer" className="text-amber-400 underline font-semibold">
+          <a
+            href={appendLang('https://app.crazycamper.org', lang)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-amber-400 underline font-semibold"
+          >
             Campsite Swe
           </a>{' '}
           {t.footer.integratedAfter}

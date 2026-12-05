@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TranslationBundle } from '../i18n/translations';
+import { appendLang } from '../utils/url';
 
 type UniverseAppId = keyof TranslationBundle['universe']['apps'];
 
@@ -95,6 +96,14 @@ const UNIVERSE_APPS: UniverseAppMeta[] = [
     accentGradient: 'from-orange-500/15 to-red-500/10',
     badgeClass: 'bg-orange-100 text-orange-900 border-orange-200',
   },
+  {
+    id: 'hund',
+    icon: '🐕',
+    url: 'https://hund.crazycamper.org',
+    hostname: 'hund.crazycamper.org',
+    accentGradient: 'from-amber-500/15 to-yellow-500/10',
+    badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+  },
 ];
 
 interface UniverseModalProps {
@@ -103,7 +112,7 @@ interface UniverseModalProps {
 }
 
 export const UniverseModal: React.FC<UniverseModalProps> = ({ isOpen, onClose }) => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -224,7 +233,7 @@ export const UniverseModal: React.FC<UniverseModalProps> = ({ isOpen, onClose })
               return (
                 <a
                   key={app.id}
-                  href={app.url}
+                  href={appendLang(app.url, lang)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative flex flex-col justify-between rounded-2xl p-5 bg-white border border-slate-200 hover:border-emerald-300 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
