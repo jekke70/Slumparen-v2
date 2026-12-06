@@ -133,9 +133,14 @@ function CrazyCamperApp() {
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-8 sm:py-12 space-y-8">
         
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-black uppercase tracking-wider shadow-sm">
-            <Tent className="w-4 h-4 text-amber-400 shrink-0" />
-            <span>{t.heroBadge}</span>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-black uppercase tracking-wider shadow-sm">
+              <Tent className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>{t.heroBadge}</span>
+            </div>
+            <span className="inline-flex items-center px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-black tracking-wide shadow-sm">
+              {t.universe.apps.slumpa.badge}
+            </span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white drop-shadow">
             {t.heroTitle}

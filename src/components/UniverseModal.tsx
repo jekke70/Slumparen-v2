@@ -165,7 +165,7 @@ export const UniverseModal: React.FC<UniverseModalProps> = ({ isOpen, onClose })
           </button>
         </div>
 
-        {/* Apps Grid (All 10 Apps) */}
+        {/* Apps Grid (All 11 Apps) */}
         <div className="p-4 sm:p-6 overflow-y-auto flex-1 bg-slate-50/70">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {UNIVERSE_APPS.map((app) => {
