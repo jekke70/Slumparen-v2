@@ -1,6 +1,8 @@
-import React, { useEffect } from 'react';
-import { X, ExternalLink } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, ExternalLink, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useAppConfig } from '../context/AppConfigContext';
+import { purchaseDigitalGood } from '../utils/platform';
 
 interface CoffeeModalProps {
   isOpen: boolean;
@@ -9,9 +11,16 @@ interface CoffeeModalProps {
 
 export const CoffeeModal: React.FC<CoffeeModalProps> = ({ isOpen, onClose }) => {
   const { t } = useLanguage();
+  const { isAndroidApp, config } = useAppConfig();
+  const [billingStatus, setBillingStatus] = useState<'idle' | 'loading' | 'success' | 'error'>(
+    'idle'
+  );
+  const [billingMessage, setBillingMessage] = useState('');
 
   useEffect(() => {
     if (!isOpen) return;
+    setBillingStatus('idle');
+    setBillingMessage('');
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -23,7 +32,29 @@ export const CoffeeModal: React.FC<CoffeeModalProps> = ({ isOpen, onClose }) => 
 
   if (!isOpen) return null;
 
-  const donationUrl = "https://buy." + "stripe" + ".com/" + "7sYcN7e8Fci0erV4NZasg00";
+  // In Android app, never render external Stripe links; only allow when buy_coffee is enabled in Firestore
+  if (isAndroidApp && !config.buy_coffee) return null;
+
+  const donationUrl = 'https://buy.' + 'stripe' + '.com/' + '7sYcN7e8Fci0erV4NZasg00';
+
+  const handlePlayBillingPurchase = async () => {
+    setBillingStatus('loading');
+    setBillingMessage('');
+    const result = await purchaseDigitalGood('buy_coffee');
+    if (result.ok) {
+      setBillingStatus('success');
+      setBillingMessage('Tack för ditt stöd via Google Play!');
+    } else if (result.reason === 'cancelled') {
+      setBillingStatus('idle');
+    } else {
+      setBillingStatus('error');
+      setBillingMessage(
+        result.reason === 'unavailable'
+          ? 'Google Play Billing är inte tillgängligt ännu.'
+          : result.message || 'Köpet kunde inte slutföras.'
+      );
+    }
+  };
 
   return (
     <div
@@ -88,29 +119,63 @@ export const CoffeeModal: React.FC<CoffeeModalProps> = ({ isOpen, onClose }) => 
           </div>
 
           {/* Action CTA Button */}
-          <div className="space-y-3">
-            <a
-              href={donationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                window.open(donationUrl, '_blank', 'noopener,noreferrer');
-              }}
-              className="group w-full flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black text-base py-4 px-6 shadow-xl shadow-amber-500/25 hover:shadow-amber-500/40 transition-all transform hover:-translate-y-0.5 cursor-pointer border border-amber-300 text-center"
-            >
-              <span className="text-xl">☕</span>
-              <span>{t.coffee.ctaButton}</span>
-              <ExternalLink className="w-4 h-4 ml-1 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition" />
-            </a>
+          {isAndroidApp ? (
+            <div className="space-y-3">
+              <button
+                type="button"
+                onClick={() => void handlePlayBillingPurchase()}
+                disabled={billingStatus === 'loading'}
+                className="group w-full flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 disabled:opacity-60 text-slate-950 font-black text-base py-4 px-6 shadow-xl shadow-amber-500/25 transition-all cursor-pointer border border-amber-300 text-center"
+              >
+                <span className="text-xl">☕</span>
+                <span>
+                  {billingStatus === 'loading'
+                    ? 'Öppnar Google Play…'
+                    : 'Stöd via Google Play'}
+                </span>
+              </button>
 
-            <div className="flex items-center justify-center gap-3 text-[11px] font-semibold text-slate-400">
-              <span>💳 Kort</span>
-              <span>•</span>
-              <span> Apple Pay</span>
-              <span>•</span>
-              <span>G Google Pay</span>
+              {billingStatus === 'success' && (
+                <div className="flex items-center justify-center gap-2 text-xs font-bold text-emerald-700">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>{billingMessage}</span>
+                </div>
+              )}
+              {billingStatus === 'error' && (
+                <div className="flex items-center justify-center gap-2 text-xs font-bold text-rose-700">
+                  <AlertCircle className="w-4 h-4" />
+                  <span>{billingMessage}</span>
+                </div>
+              )}
+              <div className="flex items-center justify-center text-[11px] font-semibold text-slate-400">
+                <span>Google Play Billing</span>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="space-y-3">
+              <a
+                href={donationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  window.open(donationUrl, '_blank', 'noopener,noreferrer');
+                }}
+                className="group w-full flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black text-base py-4 px-6 shadow-xl shadow-amber-500/25 hover:shadow-amber-500/40 transition-all transform hover:-translate-y-0.5 cursor-pointer border border-amber-300 text-center"
+              >
+                <span className="text-xl">☕</span>
+                <span>{t.coffee.ctaButton}</span>
+                <ExternalLink className="w-4 h-4 ml-1 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition" />
+              </a>
+
+              <div className="flex items-center justify-center gap-3 text-[11px] font-semibold text-slate-400">
+                <span>💳 Kort</span>
+                <span>•</span>
+                <span> Apple Pay</span>
+                <span>•</span>
+                <span>G Google Pay</span>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Modal Footer */}

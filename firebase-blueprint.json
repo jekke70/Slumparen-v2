@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "MoreAppEntry": {
+      "title": "MoreAppEntry",
+      "description": "Metadata for an app in the Crazy Camper ecosystem shown in the More Apps catalog and Google Play cross-promotion.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique identifier for the app entry."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name of the app."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Short description of the app."
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "App category (e.g. Verktyg, Spel, Karta, Guide)."
+        },
+        "badge": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Exact pricing badge (e.g. 100 % Gratis, Gratis + Tillval)."
+        },
+        "webUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^https://[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}(/.*)?$",
+          "description": "Full web URL for browser users."
+        },
+        "playStoreUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^$|^https://play\\.google\\.com/.*$",
+          "description": "Google Play Store URL for Android app users; empty string by default."
+        },
+        "enabledOnPlay": {
+          "type": "boolean",
+          "description": "Whether this app is enabled and visible inside the Android TWA app."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "category",
+        "badge",
+        "webUrl",
+        "playStoreUrl",
+        "enabledOnPlay"
+      ]
+    },
+    "MoreAppsConfig": {
+      "title": "MoreAppsConfig",
+      "description": "Remote configuration document controlling the More Apps catalog on Google Play and purchase button toggles.",
+      "type": "object",
+      "properties": {
+        "apps": {
+          "type": "array",
+          "description": "Bounded list (max 50) of Crazy Camper app entries."
+        },
+        "buy_coffee": {
+          "type": "boolean",
+          "description": "Toggle for the buy_coffee Google Play Billing button (false by default until approved and assetlinks.json is verified)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (validated against request.time)."
+        }
+      },
+      "required": ["apps", "buy_coffee", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/app_config/more_apps": {
+      "schema": { "$ref": "#/entities/MoreAppsConfig" },
+      "description": "Publicly readable app ecosystem and Play Billing toggle configuration; writable exclusively by the verified admin (jerker70@gmail.com)."
+    }
+  }
+}

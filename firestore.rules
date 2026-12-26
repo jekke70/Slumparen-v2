@@ -1,0 +1,98 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Verified Google admin account only
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'jerker70@gmail.com';
+    }
+
+    function isValidAppEntry(entry) {
+      return entry is map
+        && entry.keys().hasAll([
+          'id',
+          'name',
+          'description',
+          'category',
+          'badge',
+          'webUrl',
+          'playStoreUrl',
+          'enabledOnPlay'
+        ])
+        && entry.keys().hasOnly([
+          'id',
+          'name',
+          'description',
+          'category',
+          'badge',
+          'webUrl',
+          'playStoreUrl',
+          'enabledOnPlay'
+        ])
+        && entry.id is string
+        && entry.id.size() >= 1
+        && entry.id.size() <= 64
+        && entry.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && entry.name is string
+        && entry.name.size() >= 1
+        && entry.name.size() <= 120
+        && entry.description is string
+        && entry.description.size() <= 500
+        && entry.category is string
+        && entry.category.size() <= 60
+        && entry.badge is string
+        && entry.badge.size() <= 60
+        && entry.webUrl is string
+        && entry.webUrl.size() <= 300
+        && entry.webUrl.matches('^https://[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}(/.*)?$')
+        && entry.playStoreUrl is string
+        && entry.playStoreUrl.size() <= 300
+        && (entry.playStoreUrl == '' || entry.playStoreUrl.matches('^https://play\\.google\\.com/.*$'))
+        && entry.enabledOnPlay is bool;
+    }
+
+    function isValidMoreAppsConfig(data) {
+      return data is map
+        && data.keys().hasAll(['apps', 'buy_coffee', 'updatedAt'])
+        && data.keys().hasOnly(['apps', 'buy_coffee', 'updatedAt'])
+        && data.buy_coffee is bool
+        && data.apps is list
+        && data.apps.size() <= 50
+        && (data.apps.size() == 0 || isValidAppEntry(data.apps[0]))
+        && data.updatedAt is timestamp;
+    }
+
+    // Publicly readable ecosystem & Play Billing config; writable only by verified admin
+    match /app_config/more_apps {
+      allow read: if true;
+      allow create: if isAdmin()
+        && isValidMoreAppsConfig(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidMoreAppsConfig(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['apps', 'buy_coffee', 'updatedAt'])
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+  }
+}

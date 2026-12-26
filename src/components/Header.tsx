@@ -3,6 +3,7 @@ import { Compass, Heart } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 import { LanguageSelector } from './LanguageSelector';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useAppConfig } from '../context/AppConfigContext';
 
 interface HeaderProps {
   favoriteCount: number;
@@ -18,6 +19,7 @@ export const Header: React.FC<HeaderProps> = ({
   onReset,
 }) => {
   const { t } = useLanguage();
+  const { hasVisibleMoreApps } = useAppConfig();
 
   return (
     <header className="bg-gradient-to-r from-emerald-900 via-green-800 to-teal-900 text-white shadow-xl border-b border-green-700/50 sticky top-0 z-40 backdrop-blur-md bg-opacity-95">
@@ -51,13 +53,15 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Language Switcher with Flags */}
           <LanguageSelector />
 
-          {/* Universe Button */}
-          <button
-            onClick={onOpenUniverse}
-            className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 px-3.5 py-2 text-xs sm:text-sm font-black text-slate-950 shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 cursor-pointer"
-          >
-            <span>{t.universeButton}</span>
-          </button>
+          {/* Universe Button (hidden in Android app when no other app is enabled on Play) */}
+          {hasVisibleMoreApps && (
+            <button
+              onClick={onOpenUniverse}
+              className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 px-3.5 py-2 text-xs sm:text-sm font-black text-slate-950 shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 cursor-pointer"
+            >
+              <span>{t.universeButton}</span>
+            </button>
+          )}
 
           {/* Favorites Button */}
           <button

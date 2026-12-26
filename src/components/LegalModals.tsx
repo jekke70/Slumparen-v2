@@ -57,7 +57,13 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-slate-50 border-t border-slate-100 text-center">
+        <div className="p-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={isPrivacy ? '/privacy.html' : '/terms.html'}
+            className="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition"
+          >
+            {isPrivacy ? t.legal.privacyTitle : t.legal.termsTitle} (HTML)
+          </a>
           <button
             onClick={onClose}
             className="px-6 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition shadow cursor-pointer"

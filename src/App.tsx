@@ -16,12 +16,15 @@ import { OfflineBanner } from './components/OfflineBanner';
 import { LegalModal } from './components/LegalModals';
 import { UniverseModal } from './components/UniverseModal';
 import { CoffeeModal } from './components/CoffeeModal';
+import { AdminModal } from './components/AdminModal';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
-import { Tent } from 'lucide-react';
+import { AppConfigProvider, useAppConfig } from './context/AppConfigContext';
+import { Tent, ShieldCheck } from 'lucide-react';
 import { appendLang } from './utils/url';
 
 function CrazyCamperApp() {
   const { t, lang } = useLanguage();
+  const { isAndroidApp, hasVisibleMoreApps, config, isAdmin, signInAdmin } = useAppConfig();
 
   const [filterState, setFilterState] = useState<FilterState>({
     startType: 'city',
@@ -46,6 +49,8 @@ function CrazyCamperApp() {
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
   const [isUniverseOpen, setIsUniverseOpen] = useState(false);
   const [isCoffeeOpen, setIsCoffeeOpen] = useState(false);
+  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const [adminAuthError, setAdminAuthError] = useState<string | null>(null);
   const [legalModalType, setLegalModalType] = useState<'privacy' | 'terms' | null>(null);
 
   useEffect(() => {
@@ -118,6 +123,24 @@ function CrazyCamperApp() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleAdminClick = async () => {
+    setAdminAuthError(null);
+    if (isAdmin) {
+      setIsAdminOpen(true);
+      return;
+    }
+    try {
+      await signInAdmin();
+      setIsAdminOpen(true);
+    } catch (error) {
+      setAdminAuthError(
+        error instanceof Error ? error.message : 'Kunde inte logga in som administratör.'
+      );
+    }
+  };
+
+  const showCoffeeButton = !isAndroidApp || config.buy_coffee;
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-900 text-slate-100 flex flex-col font-sans selection:bg-amber-400 selection:text-slate-900">
       
@@ -180,33 +203,41 @@ function CrazyCamperApp() {
         <p className="font-bold text-slate-300">
           {t.footer.tagline}
         </p>
-        <p>
-          {t.footer.integratedBefore}{' '}
-          <a
-            href={appendLang('https://app.crazycamper.org', lang)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-amber-400 underline font-semibold"
-          >
-            Campsite Swe
-          </a>{' '}
-          {t.footer.integratedAfter}
-        </p>
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-          <button
-            onClick={() => setIsCoffeeOpen(true)}
-            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm px-5 py-2.5 shadow-lg shadow-amber-500/20 hover:shadow-amber-500/35 transition transform hover:-translate-y-0.5 cursor-pointer border border-amber-300/50"
-          >
-            <span>{t.coffee.button}</span>
-          </button>
-          <button
-            onClick={() => setIsUniverseOpen(true)}
-            className="inline-flex items-center gap-2 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 px-4 py-2.5 text-xs font-bold text-amber-300 transition cursor-pointer"
-          >
-            <span>{t.universeButton}</span>
-          </button>
-        </div>
-        <div className="flex items-center justify-center gap-4 pt-1 font-semibold">
+        {!isAndroidApp && (
+          <p>
+            {t.footer.integratedBefore}{' '}
+            <a
+              href={appendLang('https://app.crazycamper.org', lang)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-amber-400 underline font-semibold"
+            >
+              Campsite Swe
+            </a>{' '}
+            {t.footer.integratedAfter}
+          </p>
+        )}
+        {(showCoffeeButton || hasVisibleMoreApps) && (
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+            {showCoffeeButton && (
+              <button
+                onClick={() => setIsCoffeeOpen(true)}
+                className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm px-5 py-2.5 shadow-lg shadow-amber-500/20 hover:shadow-amber-500/35 transition transform hover:-translate-y-0.5 cursor-pointer border border-amber-300/50"
+              >
+                <span>{t.coffee.button}</span>
+              </button>
+            )}
+            {hasVisibleMoreApps && (
+              <button
+                onClick={() => setIsUniverseOpen(true)}
+                className="inline-flex items-center gap-2 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 px-4 py-2.5 text-xs font-bold text-amber-300 transition cursor-pointer"
+              >
+                <span>{t.universeButton}</span>
+              </button>
+            )}
+          </div>
+        )}
+        <div className="flex flex-wrap items-center justify-center gap-4 pt-1 font-semibold">
           <button
             onClick={() => setLegalModalType('privacy')}
             className="hover:text-amber-400 transition underline cursor-pointer"
@@ -220,7 +251,23 @@ function CrazyCamperApp() {
           >
             {t.footer.terms}
           </button>
+          {(!isAndroidApp || isAdmin) && (
+            <>
+              <span>•</span>
+              <button
+                onClick={() => void handleAdminClick()}
+                className="inline-flex items-center gap-1 hover:text-amber-400 transition cursor-pointer text-slate-500"
+                title={isAdmin ? 'Öppna adminpanelen' : 'Administratörsinloggning'}
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>{isAdmin ? 'Adminpanel' : 'Admin'}</span>
+              </button>
+            </>
+          )}
         </div>
+        {adminAuthError && (
+          <p className="text-rose-400 text-[11px] font-semibold">{adminAuthError}</p>
+        )}
       </footer>
 
       {/* Slot Machine Animation Modal */}
@@ -264,6 +311,14 @@ function CrazyCamperApp() {
         onClose={() => setIsCoffeeOpen(false)}
       />
 
+      {/* Admin Modal (strictly rendered only for verified admin) */}
+      {isAdmin && (
+        <AdminModal
+          isOpen={isAdminOpen}
+          onClose={() => setIsAdminOpen(false)}
+        />
+      )}
+
     </div>
   );
 }
@@ -271,7 +326,9 @@ function CrazyCamperApp() {
 export default function App() {
   return (
     <LanguageProvider>
-      <CrazyCamperApp />
+      <AppConfigProvider>
+        <CrazyCamperApp />
+      </AppConfigProvider>
     </LanguageProvider>
   );
 }

@@ -3,6 +3,8 @@ import { X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TranslationBundle } from '../i18n/translations';
 import { appendLang } from '../utils/url';
+import { useAppConfig } from '../context/AppConfigContext';
+import { isValidPlayStoreUrl } from '../utils/platform';
 
 type UniverseAppId = keyof TranslationBundle['universe']['apps'];
 
@@ -113,6 +115,7 @@ interface UniverseModalProps {
 
 export const UniverseModal: React.FC<UniverseModalProps> = ({ isOpen, onClose }) => {
   const { t, lang } = useLanguage();
+  const { isAndroidApp, visibleAndroidApps, hasVisibleMoreApps } = useAppConfig();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -125,11 +128,13 @@ export const UniverseModal: React.FC<UniverseModalProps> = ({ isOpen, onClose })
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !hasVisibleMoreApps) return null;
 
   const currentHostname =
     typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
   const hasExactHostMatch = UNIVERSE_APPS.some((app) => currentHostname === app.hostname);
+
+  const metaById = new Map<string, UniverseAppMeta>(UNIVERSE_APPS.map((a) => [a.id, a]));
 
   return (
     <div
@@ -165,123 +170,182 @@ export const UniverseModal: React.FC<UniverseModalProps> = ({ isOpen, onClose })
           </button>
         </div>
 
-        {/* Apps Grid (All 11 Apps) */}
+        {/* Apps Grid */}
         <div className="p-4 sm:p-6 overflow-y-auto flex-1 bg-slate-50/70">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {UNIVERSE_APPS.map((app) => {
-              const copy = t.universe.apps[app.id];
-              const isHere = hasExactHostMatch
-                ? currentHostname === app.hostname
-                : app.id === 'slumpa';
+            {isAndroidApp
+              ? visibleAndroidApps.map((remoteApp) => {
+                  const meta = metaById.get(remoteApp.id);
+                  const localizedCopy = meta ? t.universe.apps[meta.id] : undefined;
+                  const title = localizedCopy?.title || remoteApp.name;
+                  const description = localizedCopy?.description || remoteApp.description;
+                  const badge = localizedCopy?.badge || remoteApp.badge;
+                  const safePlayUrl = remoteApp.playStoreUrl.trim();
+                  if (!isValidPlayStoreUrl(safePlayUrl)) return null;
 
-              if (isHere) {
-                return (
-                  <button
-                    key={app.id}
-                    type="button"
-                    onClick={onClose}
-                    className="group relative flex flex-col justify-between rounded-2xl p-5 bg-white border border-emerald-500 ring-2 ring-emerald-500/20 shadow-md text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl cursor-pointer"
-                  >
-                    {/* Subtle top-right gradient tint */}
-                    <div
-                      className={`pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br ${app.accentGradient} opacity-60 group-hover:opacity-100 transition-opacity`}
-                    />
+                  return (
+                    <a
+                      key={remoteApp.id}
+                      href={safePlayUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group relative flex flex-col justify-between rounded-2xl p-5 bg-white border border-slate-200 hover:border-emerald-300 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
+                    >
+                      <div
+                        className={`pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br ${
+                          meta?.accentGradient || 'from-emerald-500/15 to-teal-500/10'
+                        } opacity-60 group-hover:opacity-100 transition-opacity`}
+                      />
 
-                    <div className="relative space-y-3">
-                      {/* Top row: Icon + Badges */}
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
-                          {app.icon}
-                        </div>
-
-                        <div className="flex flex-wrap items-center justify-end gap-1.5">
-                          <span className="inline-flex items-center rounded-full bg-emerald-600 text-white px-2.5 py-1 text-[11px] font-black shadow-sm">
-                            {t.universe.youAreHere}
-                          </span>
+                      <div className="relative space-y-3">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
+                            {meta?.icon || '📱'}
+                          </div>
                           <span
-                            className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-extrabold ${app.badgeClass}`}
+                            className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-extrabold ${
+                              meta?.badgeClass || 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                            }`}
                           >
-                            {copy.badge}
+                            {badge}
                           </span>
+                        </div>
+
+                        <div>
+                          <h3 className="text-base font-black text-slate-900 group-hover:text-emerald-800 transition-colors">
+                            {title}
+                          </h3>
+                          <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            {description}
+                          </p>
                         </div>
                       </div>
 
-                      {/* Title & Description */}
-                      <div>
-                        <h3 className="text-base font-black text-slate-900 group-hover:text-emerald-800 transition-colors">
-                          {copy.title}
-                        </h3>
-                        <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                          {copy.description}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Bottom CTA */}
-                    <div className="relative mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold text-slate-400 truncate">
-                        {app.hostname}
-                      </span>
-                      <span className="inline-flex items-center rounded-xl px-3.5 py-2 text-xs font-black transition shadow-sm bg-emerald-600 text-white group-hover:bg-emerald-700">
-                        {t.universe.youAreHere}
-                      </span>
-                    </div>
-                  </button>
-                );
-              }
-
-              return (
-                <a
-                  key={app.id}
-                  href={appendLang(app.url, lang)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative flex flex-col justify-between rounded-2xl p-5 bg-white border border-slate-200 hover:border-emerald-300 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
-                >
-                  {/* Subtle top-right gradient tint */}
-                  <div
-                    className={`pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br ${app.accentGradient} opacity-60 group-hover:opacity-100 transition-opacity`}
-                  />
-
-                  <div className="relative space-y-3">
-                    {/* Top row: Icon + Badges */}
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
-                        {app.icon}
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-end gap-1.5">
-                        <span
-                          className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-extrabold ${app.badgeClass}`}
-                        >
-                          {copy.badge}
+                      <div className="relative mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-slate-400 truncate">
+                          Google Play
+                        </span>
+                        <span className="inline-flex items-center rounded-xl px-3.5 py-2 text-xs font-black transition shadow-sm bg-slate-900 text-white group-hover:bg-emerald-600">
+                          {t.universe.openBtn}
                         </span>
                       </div>
-                    </div>
+                    </a>
+                  );
+                })
+              : UNIVERSE_APPS.map((app) => {
+                  const copy = t.universe.apps[app.id];
+                  const isHere = hasExactHostMatch
+                    ? currentHostname === app.hostname
+                    : app.id === 'slumpa';
 
-                    {/* Title & Description */}
-                    <div>
-                      <h3 className="text-base font-black text-slate-900 group-hover:text-emerald-800 transition-colors">
-                        {copy.title}
-                      </h3>
-                      <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        {copy.description}
-                      </p>
-                    </div>
-                  </div>
+                  if (isHere) {
+                    return (
+                      <button
+                        key={app.id}
+                        type="button"
+                        onClick={onClose}
+                        className="group relative flex flex-col justify-between rounded-2xl p-5 bg-white border border-emerald-500 ring-2 ring-emerald-500/20 shadow-md text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl cursor-pointer"
+                      >
+                        {/* Subtle top-right gradient tint */}
+                        <div
+                          className={`pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br ${app.accentGradient} opacity-60 group-hover:opacity-100 transition-opacity`}
+                        />
 
-                  {/* Bottom CTA */}
-                  <div className="relative mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold text-slate-400 truncate">
-                      {app.hostname}
-                    </span>
-                    <span className="inline-flex items-center rounded-xl px-3.5 py-2 text-xs font-black transition shadow-sm bg-slate-900 text-white group-hover:bg-emerald-600">
-                      {t.universe.openBtn}
-                    </span>
-                  </div>
-                </a>
-              );
-            })}
+                        <div className="relative space-y-3">
+                          {/* Top row: Icon + Badges */}
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
+                              {app.icon}
+                            </div>
+
+                            <div className="flex flex-wrap items-center justify-end gap-1.5">
+                              <span className="inline-flex items-center rounded-full bg-emerald-600 text-white px-2.5 py-1 text-[11px] font-black shadow-sm">
+                                {t.universe.youAreHere}
+                              </span>
+                              <span
+                                className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-extrabold ${app.badgeClass}`}
+                              >
+                                {copy.badge}
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Title & Description */}
+                          <div>
+                            <h3 className="text-base font-black text-slate-900 group-hover:text-emerald-800 transition-colors">
+                              {copy.title}
+                            </h3>
+                            <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                              {copy.description}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Bottom CTA */}
+                        <div className="relative mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-semibold text-slate-400 truncate">
+                            {app.hostname}
+                          </span>
+                          <span className="inline-flex items-center rounded-xl px-3.5 py-2 text-xs font-black transition shadow-sm bg-emerald-600 text-white group-hover:bg-emerald-700">
+                            {t.universe.youAreHere}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  }
+
+                  return (
+                    <a
+                      key={app.id}
+                      href={appendLang(app.url, lang)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group relative flex flex-col justify-between rounded-2xl p-5 bg-white border border-slate-200 hover:border-emerald-300 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
+                    >
+                      {/* Subtle top-right gradient tint */}
+                      <div
+                        className={`pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br ${app.accentGradient} opacity-60 group-hover:opacity-100 transition-opacity`}
+                      />
+
+                      <div className="relative space-y-3">
+                        {/* Top row: Icon + Badges */}
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
+                            {app.icon}
+                          </div>
+
+                          <div className="flex flex-wrap items-center justify-end gap-1.5">
+                            <span
+                              className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-extrabold ${app.badgeClass}`}
+                            >
+                              {copy.badge}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Title & Description */}
+                        <div>
+                          <h3 className="text-base font-black text-slate-900 group-hover:text-emerald-800 transition-colors">
+                            {copy.title}
+                          </h3>
+                          <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            {copy.description}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Bottom CTA */}
+                      <div className="relative mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-slate-400 truncate">
+                          {app.hostname}
+                        </span>
+                        <span className="inline-flex items-center rounded-xl px-3.5 py-2 text-xs font-black transition shadow-sm bg-slate-900 text-white group-hover:bg-emerald-600">
+                          {t.universe.openBtn}
+                        </span>
+                      </div>
+                    </a>
+                  );
+                })}
           </div>
         </div>
 

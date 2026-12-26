@@ -6,6 +6,7 @@ import { WeatherWidget } from './WeatherWidget';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getLocalizedDestination } from '../i18n/getLocalizedDestination';
 import { appendLang } from '../utils/url';
+import { useAppConfig } from '../context/AppConfigContext';
 
 interface ResultCardProps {
   destination: Destination;
@@ -25,6 +26,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({
   onSpinAgain
 }) => {
   const { lang, t } = useLanguage();
+  const { isAndroidApp } = useAppConfig();
   const [copied, setCopied] = useState(false);
 
   const localized = getLocalizedDestination(destination, lang);
@@ -60,7 +62,9 @@ export const ResultCard: React.FC<ResultCardProps> = ({
   );
 
   const handleShare = () => {
-    const text = t.result.shareText(destination.name, distanceMil, distanceKm, driveTime, campsiteUrl);
+    const shareLink = isAndroidApp ? '' : campsiteUrl;
+    const rawText = t.result.shareText(destination.name, distanceMil, distanceKm, driveTime, shareLink);
+    const text = isAndroidApp ? rawText.split('\n\n')[0].trim() : rawText.trim();
     
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
@@ -183,28 +187,32 @@ export const ResultCard: React.FC<ResultCardProps> = ({
         {/* ACTION BUTTONS */}
         <div className="space-y-3 pt-2">
           
-          {/* 1. Huvudknapp (Grön) -> Campsite Swe */}
-          <a
-            href={campsiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white p-4 font-black text-base shadow-xl shadow-emerald-600/20 transform hover:-translate-y-0.5 transition text-center"
-          >
-            <span>{t.result.openCampsiteSwe}</span>
-            <ExternalLink className="w-5 h-5 shrink-0" />
-          </a>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {/* 2. Spara i Resedagboken */}
+          {/* 1. Huvudknapp (Grön) -> Campsite Swe (web only) */}
+          {!isAndroidApp && (
             <a
-              href={diaryUrl}
+              href={campsiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white p-3.5 font-extrabold text-sm shadow-lg shadow-indigo-600/20 transform hover:-translate-y-0.5 transition text-center"
+              className="w-full flex items-center justify-center gap-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white p-4 font-black text-base shadow-xl shadow-emerald-600/20 transform hover:-translate-y-0.5 transition text-center"
             >
-              <span>{t.result.saveInDiary}</span>
-              <ExternalLink className="w-4 h-4 shrink-0" />
+              <span>{t.result.openCampsiteSwe}</span>
+              <ExternalLink className="w-5 h-5 shrink-0" />
             </a>
+          )}
+
+          <div className={`grid grid-cols-1 ${!isAndroidApp ? 'sm:grid-cols-2' : ''} gap-3`}>
+            {/* 2. Spara i Resedagboken (web only) */}
+            {!isAndroidApp && (
+              <a
+                href={diaryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white p-3.5 font-extrabold text-sm shadow-lg shadow-indigo-600/20 transform hover:-translate-y-0.5 transition text-center"
+              >
+                <span>{t.result.saveInDiary}</span>
+                <ExternalLink className="w-4 h-4 shrink-0" />
+              </a>
+            )}
 
             {/* 3. Dela med resesällskapet */}
             <button

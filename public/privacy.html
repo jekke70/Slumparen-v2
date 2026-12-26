@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Integritetspolicy – Crazy Camper: Vart ska vi åka i helgen?</title>
+    <meta name="description" content="Integritetspolicy för Crazy Camper: Vart ska vi åka i helgen? (Slumparen-v2)." />
+    <meta name="theme-color" content="#166534" />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #f0fdf4;
+        color: #0f172a;
+        line-height: 1.65;
+      }
+      header {
+        background: linear-gradient(135deg, #064e3b, #166534 60%, #115e59);
+        color: #ffffff;
+        padding: 2rem 1.25rem;
+      }
+      header .wrap,
+      main .wrap,
+      footer .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      header h1 {
+        margin: 0 0 0.25rem;
+        font-size: 1.75rem;
+        font-weight: 900;
+      }
+      header p {
+        margin: 0;
+        color: #a7f3d0;
+        font-size: 0.95rem;
+      }
+      main {
+        padding: 1.5rem 1.25rem 3rem;
+      }
+      article {
+        background: #ffffff;
+        border: 1px solid #d1fae5;
+        border-radius: 1.25rem;
+        padding: 1.5rem 1.75rem;
+        box-shadow: 0 10px 25px rgba(6, 78, 59, 0.08);
+      }
+      h2 {
+        margin: 1.5rem 0 0.4rem;
+        font-size: 1.15rem;
+        color: #064e3b;
+      }
+      h2:first-of-type {
+        margin-top: 0;
+      }
+      p {
+        margin: 0 0 0.85rem;
+        color: #334155;
+      }
+      .back {
+        display: inline-block;
+        margin-top: 1.25rem;
+        padding: 0.65rem 1.15rem;
+        border-radius: 0.75rem;
+        background: #0f172a;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+      .back:hover {
+        background: #1e293b;
+      }
+      footer {
+        text-align: center;
+        color: #475569;
+        font-size: 0.85rem;
+        padding: 0 1.25rem 2.5rem;
+      }
+      footer a {
+        color: #065f46;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>Integritetspolicy</h1>
+        <p>Crazy Camper: Vart ska vi åka i helgen? (Slumparen-v2)</p>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <article>
+          <h2>1. Vilka uppgifter appen använder</h2>
+          <p>
+            Crazy Camper: Vart ska vi åka i helgen? kräver inget användarkonto för vanliga besökare.
+            Appen använder endast din enhets GPS-position om du själv aktivt väljer det i enheten
+            eller webbläsaren, alternativt den startstad du väljer manuellt. Platspositionen används
+            enbart lokalt i din enhet för att beräkna avstånd och körtid och lagras inte på våra
+            servrar.
+          </p>
+
+          <h2>2. Lokal lagring (localStorage och sessionStorage)</h2>
+          <p>
+            Dina sparade favoritresmål och ditt valda språk (sv, en, de, nl, fr, it eller es) lagras
+            lokalt i din enhet via <code>localStorage</code>. Appen lagrar inga personuppgifter om
+            vanliga användare i någon extern databas.
+          </p>
+
+          <h2>3. Väderprognoser via Open-Meteo</h2>
+          <p>
+            När ett resmål visas hämtar appen en anonym väderprognos från Open-Meteo baserat enbart
+            på det valda resmålets koordinater. Ingen personlig information eller användarens egen
+            GPS-position skickas i detta anrop.
+          </p>
+
+          <h2>4. Firebase (publik appkonfiguration &amp; administratörsinloggning)</h2>
+          <p>
+            Appen läser en publik konfigurationspost (<code>app_config/more_apps</code>) i Google
+            Firebase Firestore för att avgöra vilka funktioner och appar som visas. Google-inloggning
+            används uteslutande för appens verifierade administratör och är inte avsedd för vanliga
+            användare.
+          </p>
+
+          <h2>5. Köp i Android-appen</h2>
+          <p>
+            Eventuella frivilliga digitala köp i Android-appen hanteras helt via Google Play Billing.
+            Crazy Camper tar aldrig emot eller lagrar kort- eller betalningsuppgifter.
+          </p>
+
+          <h2>6. Dina rättigheter och radering av lokal data</h2>
+          <p>
+            Du kan när som helst ta bort dina sparade favoriter och språkinställningar genom att
+            rensa appens/webbläsarens lagrade data i enhetens inställningar. För frågor om
+            integritet, kontakta ansvarig utgivare för Crazy Camper.
+          </p>
+
+          <a class="back" href="/">← Tillbaka till appen</a>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        Senast uppdaterad: 2026-12-25 • <a href="/terms.html">Användarvillkor</a>
+      </div>
+    </footer>
+  </body>
+</html>

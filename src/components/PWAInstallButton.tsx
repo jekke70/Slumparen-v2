@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Download, Smartphone } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { isRunningInAndroidApp } from '../utils/platform';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -13,6 +14,7 @@ export const PWAInstallButton: React.FC = () => {
   const [isInstalled, setIsInstalled] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [showGuide, setShowGuide] = useState(false);
+  const inAndroidApp = isRunningInAndroidApp();
 
   useEffect(() => {
     const isStandalone =
@@ -53,7 +55,7 @@ export const PWAInstallButton: React.FC = () => {
     }
   };
 
-  if (isInstalled) return null;
+  if (isInstalled || inAndroidApp) return null;
 
   if (deferredPrompt) {
     return (
