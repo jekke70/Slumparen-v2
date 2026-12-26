@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.crazycamper.app.slumpa",
+      "sha256_cert_fingerprints": [
+        "A5:E8:CB:CD:5F:0F:83:04:F8:61:2F:43:E2:A7:E9:4B:08:2A:40:C1:C5:F9:68:31:EE:43:1B:74:2A:E0:F1:12"
+      ]
+    }
+  }
+]
