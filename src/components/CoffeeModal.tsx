@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { X, ExternalLink, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useAppConfig } from '../context/AppConfigContext';
-import { purchaseDigitalGood } from '../utils/platform';
+import { getPlayBillingDetails, purchaseDigitalGood } from '../utils/platform';
 
 interface CoffeeModalProps {
   isOpen: boolean;
@@ -10,12 +10,13 @@ interface CoffeeModalProps {
 }
 
 export const CoffeeModal: React.FC<CoffeeModalProps> = ({ isOpen, onClose }) => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const { isAndroidApp, config } = useAppConfig();
   const [billingStatus, setBillingStatus] = useState<'idle' | 'loading' | 'success' | 'error'>(
     'idle'
   );
   const [billingMessage, setBillingMessage] = useState('');
+  const [formattedPrice, setFormattedPrice] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -29,6 +30,35 @@ export const CoffeeModal: React.FC<CoffeeModalProps> = ({ isOpen, onClose }) => 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
+
+  useEffect(() => {
+    if (!isOpen || !isAndroidApp || !config.buy_coffee) {
+      setFormattedPrice(null);
+      return;
+    }
+
+    let cancelled = false;
+    const locale = lang || 'sv';
+
+    getPlayBillingDetails('buy_coffee').then((details) => {
+      if (cancelled || !details?.price) return;
+      const price = details.price;
+      const numericValue = Number(price.value);
+      const nextFormattedPrice = Number.isFinite(numericValue)
+        ? new Intl.NumberFormat(locale, {
+            style: 'currency',
+            currency: price.currency || 'SEK',
+            minimumFractionDigits: numericValue % 1 === 0 ? 0 : 2,
+            maximumFractionDigits: 2,
+          }).format(numericValue)
+        : `${price.value} ${price.currency}`;
+      setFormattedPrice(nextFormattedPrice);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, isAndroidApp, config.buy_coffee, lang]);
 
   if (!isOpen) return null;
 
@@ -131,6 +161,8 @@ export const CoffeeModal: React.FC<CoffeeModalProps> = ({ isOpen, onClose }) => 
                 <span>
                   {billingStatus === 'loading'
                     ? 'Öppnar Google Play…'
+                    : formattedPrice
+                    ? `Stöd via Google Play (${formattedPrice})`
                     : 'Stöd via Google Play'}
                 </span>
               </button>
