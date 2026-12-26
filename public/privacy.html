@@ -83,7 +83,8 @@
         font-size: 0.85rem;
         padding: 0 1.25rem 2.5rem;
       }
-      footer a {
+      footer a,
+      p a {
         color: #065f46;
         font-weight: 600;
       }
@@ -104,16 +105,17 @@
           <p>
             Crazy Camper: Vart ska vi åka i helgen? kräver inget användarkonto för vanliga besökare.
             Appen använder endast din enhets GPS-position om du själv aktivt väljer det i enheten
-            eller webbläsaren, alternativt den startstad du väljer manuellt. Platspositionen används
-            enbart lokalt i din enhet för att beräkna avstånd och körtid och lagras inte på våra
-            servrar.
+            eller webbläsaren (alternativt kan du välja startstad manuellt). Platspositionen
+            bearbetas enbart tillfälligt lokalt i din enhet för att beräkna avstånd och körtid och
+            lagras inte på våra servrar.
           </p>
 
           <h2>2. Lokal lagring (localStorage och sessionStorage)</h2>
           <p>
             Dina sparade favoritresmål och ditt valda språk (sv, en, de, nl, fr, it eller es) lagras
-            lokalt i din enhet via <code>localStorage</code>. Appen lagrar inga personuppgifter om
-            vanliga användare i någon extern databas.
+            lokalt i din enhet via <code>localStorage</code> (samt tillfällig sessionsdata i
+            <code>sessionStorage</code>). Appen lagrar inga personuppgifter om vanliga användare i
+            någon extern databas.
           </p>
 
           <h2>3. Väderprognoser via Open-Meteo</h2>
@@ -141,7 +143,8 @@
           <p>
             Du kan när som helst ta bort dina sparade favoriter och språkinställningar genom att
             rensa appens/webbläsarens lagrade data i enhetens inställningar. För frågor om
-            integritet, kontakta ansvarig utgivare för Crazy Camper.
+            integritet, kontakta Crazy Camper på
+            <a href="mailto:info@crazycamper.se">info@crazycamper.se</a>.
           </p>
 
           <a class="back" href="/">← Tillbaka till appen</a>
@@ -151,7 +154,7 @@
 
     <footer>
       <div class="wrap">
-        Senast uppdaterad: 2026-12-25 • <a href="/terms.html">Användarvillkor</a>
+        Senast uppdaterad: 2026-12-26 • <a href="/terms.html">Användarvillkor</a>
       </div>
     </footer>
   </body>
